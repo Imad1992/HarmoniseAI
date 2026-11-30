@@ -7,13 +7,6 @@ Install Python 3.11, then `pip install -r requirements.txt`. In one terminal run
 ## Architecture
 Streamlit → FastAPI → SentenceTransformer → cosine similarity → candidate ranking and polarity review → Plotly and CSV export. CSVs should contain a question column; maximum 100 items per dataset. Synthetic examples are built in.
 
-## Interview demo (5 minutes)
-1. Explain why differently worded questionnaires are difficult to combine.
-2. Compare built-in examples; show scores, heatmap and polarity warning.
-3. Change threshold and compare again; explain precision/recall tradeoff.
-4. Open API docs and explain separation of UI and backend, Docker and CI.
-5. Explain limitations: semantic similarity is not measurement equivalence; expert labels, response scales, timeframes and multilingual validation are future work. Evaluate on held-out questionnaire families using precision, recall, F1 and ranking metrics. No empirical performance claim is made.
-
 ## Azure deployment plan (not deployed)
 Build the Docker image and push to Azure Container Registry. Deploy API and UI as separate Azure Container Apps using the same image and appropriate startup commands from compose.yaml. Configure API_URL to the API's internal ingress URL, expose only UI publicly, enable monitoring and authentication before real research use. This prototype has no authentication and should only use synthetic or public questionnaire text.
 
